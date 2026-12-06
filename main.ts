@@ -41,6 +41,20 @@ function copyTree(source: string, target: string): void {
   cpSync(source, target, { recursive: true });
 }
 
+function verifyOutput(dir: string): void {
+  const indexPath = join(dir, 'game', 'index.html');
+  const dossierPath = join(dir, 'dossier.json');
+  if (!existsSync(indexPath)) throw new Error('verification failed: /output/game/index.html missing');
+  const dossierText = readFileSync(dossierPath, 'utf8');
+  const dossier = JSON.parse(dossierText) as { schema?: unknown };
+  if (dossier.schema !== 'makefun/dossier/v1') {
+    throw new Error('verification failed: dossier.json is not a makefun/dossier/v1 dossier');
+  }
+  const indexBytes = statSync(indexPath).size;
+  const dossierBytes = statSync(dossierPath).size;
+  console.log(`Warung Senja: game/index.html ${indexBytes} bytes, dossier.json ${dossierBytes} bytes, written to ${dir}`);
+}
+
 function main(): void {
   const gameDir = join(REPO_ROOT, 'game');
   const shotsDir = join(REPO_ROOT, 'screenshots');
@@ -54,6 +68,7 @@ function main(): void {
 
   const dossier = buildDossier(OUTPUT_DIR, DOSSIER_CAPS);
   writeFileSync(join(OUTPUT_DIR, 'dossier.json'), dossier);
+  verifyOutput(OUTPUT_DIR);
 }
 
 main();
