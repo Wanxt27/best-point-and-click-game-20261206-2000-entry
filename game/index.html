@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Warung Senja — Pesanan Terakhir</title>
+<style>
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: #17101f;
+    height: 100%;
+    overflow: hidden;
+    font-family: Georgia, 'Times New Roman', serif;
+  }
+  #stage {
+    position: fixed;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  canvas {
+    display: block;
+    image-rendering: auto;
+    box-shadow: 0 0 60px rgba(0, 0, 0, 0.8);
+  }
+  #fallback {
+    position: fixed;
+    inset: 0;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    color: #f5d9a0;
+    font-size: 18px;
+    text-align: center;
+    padding: 24px;
+  }
+</style>
+</head>
+<body>
+<div id="stage">
+  <canvas id="game" width="960" height="640" aria-label="Warung Senja, a point and click game"></canvas>
+</div>
+<div id="fallback">Warung Senja butuh JavaScript dan canvas untuk bermain.</div>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
